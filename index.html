@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Hiring Hackathons & Competitions Tracker (2026-2027)</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover and track upcoming IT hiring hackathons, coding contests, and exams like Flipkart GRiD, TCS CodeVita, and ICPC for engineering students in CS, IT, AI/ML, and Cybersecurity.">
+  <meta name="keywords" content="Hackathons, Coding Competitions, IT Hiring, CSE, AI/ML, Cybersecurity, Flipkart GRiD, TCS CodeVita, ICPC, Walmart CodeHers, Goldman Sachs Hackathon">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1>IT Hiring Hackathons</h1>
+          <p class="subtitle">Upcoming Competitions & Exams for CS, IT & Allied Engineering Branches</p>
+        </div>
+      </div>
+      
+      <!-- Quick Status Dashboard Counters -->
+      <div class="stats-container">
+        <div class="stat-card" id="stat-all">
+          <span class="stat-value">13</span>
+          <span class="stat-label">Total Events</span>
+        </div>
+        <div class="stat-card active-pulse" id="stat-open">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Open Now</span>
+        </div>
+        <div class="stat-card" id="stat-upcoming">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Upcoming</span>
+        </div>
+        <div class="stat-card" id="stat-closed">
+          <span class="stat-value">0</span>
+          <span class="stat-label">Closed</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="dashboard-layout">
+      
+      <!-- Filter Sidebar -->
+      <aside class="sidebar" aria-label="Filter panel">
+        <div class="sidebar-header">
+          <h2>Filters</h2>
+          <button id="clear-filters-btn" class="text-btn">Reset All</button>
+        </div>
+        
+        <div class="filter-group">
+          <label for="search-input" class="filter-label">Search</label>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Company, event, perk, track...">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Status</span>
+          <div class="radio-pill-group">
+            <button class="pill-btn active" data-status="all">All</button>
+            <button class="pill-btn" data-status="open">Open</button>
+            <button class="pill-btn" data-status="upcoming">Upcoming</button>
+            <button class="pill-btn" data-status="closed">Closed</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="grad-select" class="filter-label">Graduation Year</label>
+          <div class="select-wrapper">
+            <select id="grad-select">
+              <option value="all">All Batches (2026 - 2030)</option>
+              <option value="2027">2027 Batch (Pre-final)</option>
+              <option value="2028">2028 Batch</option>
+              <option value="2029">2029 Batch</option>
+              <option value="2030">2030 Batch (First Year)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="format-select" class="filter-label">Format</label>
+          <div class="select-wrapper">
+            <select id="format-select">
+              <option value="all">All Formats</option>
+              <option value="Online">Online Only</option>
+              <option value="Onsite">Onsite Only</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Tags / Specializations</span>
+          <div class="checkbox-tags">
+            <button class="tag-checkbox-btn" data-tag="Software Development">Software Dev</button>
+            <button class="tag-checkbox-btn" data-tag="AI/ML">AI / ML</button>
+            <button class="tag-checkbox-btn" data-tag="Data Science">Data Science</button>
+            <button class="tag-checkbox-btn" data-tag="Cybersecurity">Cybersecurity</button>
+            <button class="tag-checkbox-btn" data-tag="Competitive Programming">Comp. Prog</button>
+            <button class="tag-checkbox-btn" data-tag="PPI/Internship">PPI / Internship</button>
+            <button class="tag-checkbox-btn" data-tag="High Perks">High Perks (LPA/Laptops)</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Feed -->
+      <section class="content-feed" aria-label="Events Feed">
+        <div class="feed-header">
+          <div class="results-count" id="results-count-text">Showing 13 events</div>
+          <div class="view-toggles">
+            <button id="view-card-btn" class="icon-toggle-btn active" title="Card View">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Grid View</span>
+            </button>
+            <button id="view-timeline-btn" class="icon-toggle-btn" title="Timeline View">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <circle cx="12" cy="5" r="3"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <circle cx="12" cy="19" r="3"></circle>
+              </svg>
+              <span>Timeline View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Cards Container -->
+        <div id="events-grid" class="events-grid">
+          <!-- Dynamic cards loaded via app.js -->
+        </div>
+
+        <!-- Timeline Container (Hidden by default) -->
+        <div id="events-timeline" class="events-timeline hidden">
+          <!-- Dynamic timeline items loaded via app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state hidden">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <h3>No events match your criteria</h3>
+          <p>Try resetting some filters or searching for something else.</p>
+          <button id="reset-empty-btn" class="primary-btn">Reset All Filters</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Compiled on July 5, 2026. All future dates are projected based on historical editions. Confirm deadlines on the official pages before applying.</p>
+    </footer>
+
+  </div>
+
+  <!-- Include data and application script -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
